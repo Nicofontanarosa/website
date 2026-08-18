@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 720" width="100%" height="100%">
+  <defs>
+    <style>
+      .text-logo {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 340px;
+        font-weight: 800;
+        fill: #ffffff;
+        letter-spacing: -10px;
+      }
+    </style>
+  </defs>
+  
+  <!-- Testo ancora più grande e posizionato più in basso -->
+  <text x="50%" y="68%" dominant-baseline="middle" text-anchor="middle" class="text-logo">
+    Nicolò.
+  </text>
+</svg>
