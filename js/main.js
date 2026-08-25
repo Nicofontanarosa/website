@@ -1,18 +1,9 @@
-/* ===================================================================
- * Monica 1.0.0 - Main JS
- *
- * ------------------------------------------------------------------- */
 
 (function(html) {
 
     'use strict';
 
-    const cfg = {
-
-        // MailChimp URL
-        mailChimpURL : 'https://facebook.us1.list-manage.com/subscribe/post?u=1abf75f6981256963a47d197a&amp;id=37c6d8f4d6' 
-
-    };
+    const cfg = { mailChimpURL : 'https://us3.list-manage.com/subscribe/post?u=d0371a5165283ff69e0b5d9c8&amp;id=688715' };
 
 
    /* preloader
