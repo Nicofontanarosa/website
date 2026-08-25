@@ -201,25 +201,24 @@
         // Display form status (callback function for JSONP)
         window.displayMailChimpStatus = function (data) {
 
-            // Make sure the data is in the right format and that there's a status container
+            // DEBUG 4: Mostra esattamente l'oggetto inviato da Mailchimp
+            console.log(' Dati ricevuti da Mailchimp:', data);
+
             if (!data.result || !data.msg || !mcStatus ) return;
 
-            // Update our status message
             mcStatus.innerHTML = data.msg;
 
-            // If error, add error class
             if (data.result === 'error') {
                 mcStatus.classList.remove('success-message');
                 mcStatus.classList.add('error-message');
                 return;
             }
 
-            // Otherwise, add success class
             mcStatus.classList.remove('error-message');
             mcStatus.classList.add('success-message');
         };
 
-        // Submit the form 
+        // Submit the form
         function submitMailChimpForm(form) {
 
             let url = cfg.mailChimpURL;
@@ -231,24 +230,34 @@
             url = url.replace('/post?u=', '/post-json?u=');
             url += serialize + '&c=displayMailChimpStatus';
 
-            // Create script with url and callback (if specified)
+            // DEBUG 1: Stampa in console l'URL esatto che si sta per chiamare
+            console.log(' Sto inviando la richiesta a questo URL:', url);
+
+            // Create script with url and callback
             var ref = window.document.getElementsByTagName( 'script' )[ 0 ];
             var script = window.document.createElement( 'script' );
             script.src = url;
 
+            // DEBUG 2: Segnala se il browser NON riesce a caricare lo script (es. bloccato da AdBlocker)
+            script.onerror = function() {
+                console.error(' La richiesta è stata bloccata o il link non è raggiungibile.');
+                alert('Errore di rete: impossibile contattare Mailchimp.');
+            };
+
             // Create global variable for the status container
             window.mcStatus = form.querySelector('.mc-status');
-            window.mcStatus.classList.remove('error-message', 'success-message')
+            window.mcStatus.classList.remove('error-message', 'success-message');
             window.mcStatus.innerText = 'Submitting...';
 
             // Insert script tag into the DOM
             ref.parentNode.insertBefore( script, ref );
 
-            // After the script is loaded (and executed), remove it
+            // After the script is loaded, remove it
             script.onload = function () {
+                // DEBUG 3: Conferma che il file script è stato eseguito
+                console.log(' Risposta ricevuta da Mailchimp!');
                 this.remove();
             };
-
         };
 
         // Check email field on submit
