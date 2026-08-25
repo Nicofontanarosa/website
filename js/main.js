@@ -3,7 +3,7 @@
 
     'use strict';
 
-    const cfg = { mailChimpURL : 'https://us3.list-manage.com/subscribe/post?u=d0371a5165283ff69e0b5d9c8&amp;id=688715' };
+    const cfg = { mailChimpURL : 'https://us3.list-manage.com/subscribe/post?u=d0371a5165283ff69e0b5d9c8&id=688715' };
 
 
    /* preloader
@@ -371,6 +371,7 @@
         ssMailChimpForm();
         ssAlertBoxes();
         ssMoveTo();
+        ssBackToTop();
 
     })();
 
