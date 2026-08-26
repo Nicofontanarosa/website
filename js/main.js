@@ -170,49 +170,46 @@
             return 'The value you entered for this field is invalid.';
         };
 
-        // Show error message usando la graficadell'Alert Box (Error)
-        function showError(field, error) {
+        // Helper per mostrare gli Alert Box stilizzati
+        function showAlertBox(message, type) {
+            let statusContainer = mcForm.querySelector('.mc-status');
+            if (!statusContainer) return;
 
+            // Rimuove eventuali classi residue da mc-status che potrebbero interferire
+            statusContainer.className = 'mc-status';
+
+            // Pulisce la stringa inviata da Mailchimp da eventuali tag HTML indesiderati
+            let parser = new DOMParser();
+            let cleanMessage = parser.parseFromString(message, 'text/html').body.textContent || message;
+
+            // Inserisce l'HTML dell'Alert Box nativo
+            statusContainer.innerHTML = `
+                <div class="alert-box alert-box--${type}">
+                    <p>${cleanMessage}</p>
+                    <span class="alert-box__close"></span>
+                </div>
+            `;
+        }
+
+        // Show error message per la validazione client
+        function showError(field, error) {
             let id = field.id || field.name;
             if (!id) return;
-
-            let errorMessage = field.form.querySelector('.mc-status');
-            if (!errorMessage) return;
-
-            // Genera l'Alert Box di Errore
-            errorMessage.innerHTML = `
-                <div class="alert-box alert-box--error">
-                    <p>${error}</p>
-                    <span class="alert-box__close"></span>
-                </div>`;
+            showAlertBox(error, 'error');
         };
 
-        // Display form status (callback function for JSONP)
+        // Display form status (callback per JSONP da Mailchimp)
         window.displayMailChimpStatus = function (data) {
 
-            console.log(' Dati ricevuti da Mailchimp:', data);
+            console.log('Dati ricevuti da Mailchimp:', data);
 
-            if (!data.result || !data.msg || !mcStatus ) return;
+            if (!data.result || !data.msg) return;
 
-            // Se è un errore
-            if (data.result === 'error') {
-                mcStatus.innerHTML = `
-                    <div class="alert-box alert-box--error">
-                        <p>${data.msg}</p>
-                        <span class="alert-box__close"></span>
-                    </div>`;
-                return;
-            }
-
-            // Se è andato a buon fine (Success)
-            mcStatus.innerHTML = `
-                <div class="alert-box alert-box--success">
-                    <p>${data.msg}</p>
-                    <span class="alert-box__close"></span>
-                </div>`;
+            let type = (data.result === 'error') ? 'error' : 'success';
+            showAlertBox(data.msg, type);
         };
 
-        // Submit the form
+        // Submit the form 
         function submitMailChimpForm(form) {
 
             let url = cfg.mailChimpURL;
@@ -224,36 +221,24 @@
             url = url.replace('/post?u=', '/post-json?u=');
             url += serialize + '&c=displayMailChimpStatus';
 
-            console.log(' Sto inviando la richiesta a questo URL:', url);
+            console.log('Sto inviando la richiesta a questo URL:', url);
 
             var ref = window.document.getElementsByTagName( 'script' )[ 0 ];
             var script = window.document.createElement( 'script' );
             script.src = url;
 
             script.onerror = function() {
-                console.error(' La richiesta è stata bloccata o il link non è raggiungibile.');
-                if (window.mcStatus) {
-                    window.mcStatus.innerHTML = `
-                        <div class="alert-box alert-box--error">
-                            <p>Errore di rete: impossibile contattare Mailchimp.</p>
-                            <span class="alert-box__close"></span>
-                        </div>`;
-                }
+                console.error('La richiesta è stata bloccata o il link non è raggiungibile.');
+                showAlertBox('Errore di rete: impossibile contattare Mailchimp.', 'error');
             };
 
-            // Imposta lo stato "In corso" usando l'Alert Box (Info)
-            window.mcStatus = form.querySelector('.mc-status');
-            if (window.mcStatus) {
-                window.mcStatus.innerHTML = `
-                    <div class="alert-box alert-box--info">
-                        <p>Submitting...</p>
-                    </div>`;
-            }
+            // Mostra il banner di invio in corso (Alert Box di tipo INFO)
+            showAlertBox('Submitting...', 'info');
 
             ref.parentNode.insertBefore( script, ref );
 
             script.onload = function () {
-                console.log(' Risposta ricevuta da Mailchimp!');
+                console.log('Risposta ricevuta da Mailchimp!');
                 this.remove();
             };
         };
