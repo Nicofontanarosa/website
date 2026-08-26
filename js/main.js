@@ -350,6 +350,130 @@
 
     }; // end ssMoveTo
 
+    /* load articles from JSON
+* ---------------------------------------------------- */
+    const ssArticle = function() {
+
+        const limitedContainer = document.getElementById('articles-container-limited');
+        const fullContainer = document.getElementById('articles-container-all');
+
+        const container = limitedContainer || fullContainer;
+
+        if (!container) return;
+
+        fetch('articles.json')
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error('Errore nel caricamento del file articles.json');
+                }
+                return response.json();
+            })
+            .then(function(articles) {
+                // Svuota il contenitore
+                container.innerHTML = '';
+
+                // Se trova limitedContainer ne prende 2, altrimenti tutti
+                const articlesToRender = limitedContainer ? articles.slice(0, 2) : articles;
+
+                articlesToRender.forEach(function(article) {
+                    let itemHTML = '';
+
+                    if (fullContainer) {
+                        // Struttura per articles-container-all (blog-card)
+                        itemHTML = `
+                            <div class="grid-list-items__item blog-card">
+                                <div class="blog-card__header">
+                                    <div class="blog-card__cat-links">
+                                        <a href="">${article.category}</a>
+                                    </div>
+                                    <h3 class="blog-card__title">
+                                        <a href="${article.url}">${article.title}</a>
+                                    </h3>
+                                </div>
+                                <div class="blog-card__text">
+                                    <p>${article.excerpt}</p>
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        // Struttura per articles-container-limited (list-items__item)
+                        itemHTML = `
+                            <div class="grid-list-items__item list-items__item">
+                                <div class="list-items__item-header">
+                                    <span class="entry__category" id="article-category">${article.category}</span>
+                                    <h3 class="list-items__item-title">
+                                        <a href="${article.url}" id="article-title" style="color: inherit;">
+                                            ${article.title}
+                                        </a>
+                                    </h3>
+                                </div>
+                                <div class="list-items__item-text">
+                                    <p id="article-excerpt">${article.excerpt}</p>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    container.insertAdjacentHTML('beforeend', itemHTML);
+                });
+            })
+            .catch(function(error) {
+                console.error('Si è verificato un problema con articles.json:', error);
+            });
+
+    }; // end ssArticle
+
+    /* load projects from JSON
+    * ---------------------------------------------------- */
+    const ssProjects = function() {
+
+        // Cerca prima il contenitore con il limite di 4, altrimenti quello completo
+        const limitedContainer = document.getElementById('projects-container-limited');
+        const fullContainer = document.getElementById('projects-container-all');
+
+        const container = limitedContainer || fullContainer;
+
+        // Se nessuno dei due ID è presente nella pagina, esce dalla funzione
+        if (!container) return;
+
+        fetch('projects.json')
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error('Errore nel caricamento del file projects.json');
+                }
+                return response.json();
+            })
+            .then(function(projects) {
+                // Svuota il contenitore
+                container.innerHTML = '';
+
+                // Se il contenitore trovato è quello "limited", prende solo 4 elementi, altrimenti tutti
+                const projectsToRender = limitedContainer ? projects.slice(0, 4) : projects;
+
+                // Genera la struttura HTML
+                projectsToRender.forEach(function(project) {
+                    const itemHTML = `
+                        <div class="grid-list-items__item list-items__item">
+                            <div class="grid-list-items__title list-items__item-header">
+                                <h3 class="list-items__item-title">
+                                    <a href="${project.url}" target="_blank" rel="noopener noreferrer" style="color: inherit;">
+                                        ${project.title}
+                                    </a>
+                                </h3>
+                            </div>
+                            <div class="grid-list-items__text list-items__item-text">
+                                <p>${project.description}</p>
+                            </div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', itemHTML);
+                });
+            })
+            .catch(function(error) {
+                console.error('Si è verificato un problema con projects.json:', error);
+            });
+
+    };
 
    /* Initialize
     * ------------------------------------------------------ */
@@ -358,6 +482,8 @@
         ssPreloader();
         ssMobileMenu();
         ssSwiper();
+        ssArticle();
+        ssProjects();
         ssMailChimpForm();
         ssAlertBoxes();
         ssMoveTo();

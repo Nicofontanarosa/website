@@ -1,0 +1,42 @@
+[
+  {
+    "title": "RTT Geo-Location Anomaly Detector",
+    "url": "projects/RTTGAD.html",
+    "description": "RTT GAD is a Wireshark plugin written in Lua that analyzes the Round-Trip Time of TCP and ICMP packets. The goal is to determine whether the host is actually located in the region corresponding to its registered IP address, or if it is masking its true location using technologies such as VPNs, Tor, intermediate caches/CDNs, etc..."
+  },
+  {
+    "title": "HGC - Hand-Gesture-Control",
+    "url": "projects/HGC.html",
+    "description": "Hand Gesture Control is a computer vision–based system that allows users to control their computer using hand gestures captured through a webcam. Built with OpenCV and MediaPipe, it tracks hand movements in real time and maps gestures to system actions such as mouse movement and clicks."
+  },
+  {
+    "title": "ETP - Encrypted-Traffic-Parser",
+    "url": "projects/ETP.html",
+    "description": "Automated nDPI rule-generation system based on Master's thesis research. It extracts deep metadata from encrypted traffic—such as TLS and VPN flows—using handshake analysis, protocol fingerprinting, and flow correlation to identify unclassified network applications."
+  },
+  {
+    "title": "NCM - Network Connection Monitoring",
+    "url": "projects/NCM.html",
+    "description": "Netstat Connection Monitoring is a network monitoring tool that runs multiple netstat commands with different parameters to analyze active network connections in real time. It is useful for understanding network behavior, tracking open sockets, and gaining visibility into system-level network activity."
+  },
+  {
+    "title": "Work in progress: More projects coming soon...",
+    "url": "",
+    "description": "Work in progress: More projects coming soon..."
+  },
+  {
+    "title": "Work in progress: More projects coming soon...",
+    "url": "",
+    "description": "Work in progress: More projects coming soon..."
+  },
+  {
+    "title": "Work in progress: More projects coming soon...",
+    "url": "",
+    "description": "Work in progress: More projects coming soon..."
+  },
+  {
+    "title": "Work in progress: More projects coming soon...",
+    "url": "",
+    "description": "Work in progress: More projects coming soon..."
+  }
+]

@@ -3024,7 +3024,8 @@ td:last-child {
 	display              : grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(var(--min-width), 100%), 1fr));
 	-moz-column-gap      : var(--gap);
-	column-gap           : var(--gap);
+	column-gap           : 4rem !important; /* Spazio orizzontale tra le 2 colonne */
+    row-gap: 3.5rem !important;    /* Spazio verticale tra i blocchi */
 }
 
 .grid-list-items__item {
@@ -4657,4 +4658,39 @@ td:last-child {
 
 .contact-list li {
 	padding-left: 0;
+}
+
+/* Ingrandisce il titolo del blocco social */
+.contact-block h6 {
+    font-size: 2rem !important; /* Aumenta leggermente la dimensione del testo */
+    margin-bottom: 1.2rem !important; /* Crea uno spazio extra sotto il titolo */
+}
+
+/* Stile e spaziatura per la lista delle icone */
+.contact-social-list {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 16px !important;
+    margin-top: 1.5rem !important; /* Aumenta lo spazio sopra le icone */
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+}
+
+/* Effetto Hover (diventa grigio al passaggio del mouse) */
+.contact-social-list a:hover svg {
+    fill: #555555 !important;
+}
+
+/* Evita che le parole si spezzino con i trattini "-" nei titoli */
+.list-items__item-title {
+    hyphens: manual !important;
+    word-break: normal !important;
+    margin-bottom: 1rem !important; /* Spazio tra il titolo e il testo */
+}
+
+/* Aumenta la spaziatura del testo inferiore */
+.list-items__item-text p {
+    line-height: 1.6;
 }
