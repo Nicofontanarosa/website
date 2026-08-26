@@ -150,72 +150,66 @@
         // Field validation
         function hasError(field) {
 
-            // Don't validate submits, buttons, file and reset inputs, and disabled fields
             if (field.disabled || field.type === 'file' || field.type === 'reset' || field.type === 'submit' || field.type === 'button') return;
 
-            // Get validity
             let validity = field.validity;
 
-            // If valid, return null
             if (validity.valid) return;
 
-            // If field is required and empty
             if (validity.valueMissing) return 'Please enter an email address.';
 
-            // If not the right type
             if (validity.typeMismatch) {
                 if (field.type === 'email') return 'Please enter a valid email address.';
             }
 
-            // If pattern doesn't match
             if (validity.patternMismatch) {
-
-                // If pattern info is included, return custom error
                 if (field.hasAttribute('title')) return field.getAttribute('title');
-
-                // Otherwise, generic error
                 return 'Please match the requested format.';
             }
 
-            // If all else fails, return a generic catchall error
             return 'The value you entered for this field is invalid.';
-
         };
 
-        // Show error message
+        // Show error message usando la graficadell'Alert Box (Error)
         function showError(field, error) {
 
-            // Get field id or name
             let id = field.id || field.name;
             if (!id) return;
 
             let errorMessage = field.form.querySelector('.mc-status');
+            if (!errorMessage) return;
 
-            // Update error message
-            errorMessage.classList.remove('success-message');
-            errorMessage.classList.add('error-message');
-            errorMessage.innerHTML = error;
-
+            // Genera l'Alert Box di Errore
+            errorMessage.innerHTML = `
+                <div class="alert-box alert-box--error">
+                    <p>${error}</p>
+                    <span class="alert-box__close"></span>
+                </div>`;
         };
 
         // Display form status (callback function for JSONP)
         window.displayMailChimpStatus = function (data) {
 
-            // DEBUG 4: Mostra esattamente l'oggetto inviato da Mailchimp
             console.log(' Dati ricevuti da Mailchimp:', data);
 
             if (!data.result || !data.msg || !mcStatus ) return;
 
-            mcStatus.innerHTML = data.msg;
-
+            // Se è un errore
             if (data.result === 'error') {
-                mcStatus.classList.remove('success-message');
-                mcStatus.classList.add('error-message');
+                mcStatus.innerHTML = `
+                    <div class="alert-box alert-box--error">
+                        <p>${data.msg}</p>
+                        <span class="alert-box__close"></span>
+                    </div>`;
                 return;
             }
 
-            mcStatus.classList.remove('error-message');
-            mcStatus.classList.add('success-message');
+            // Se è andato a buon fine (Success)
+            mcStatus.innerHTML = `
+                <div class="alert-box alert-box--success">
+                    <p>${data.msg}</p>
+                    <span class="alert-box__close"></span>
+                </div>`;
         };
 
         // Submit the form
@@ -230,31 +224,35 @@
             url = url.replace('/post?u=', '/post-json?u=');
             url += serialize + '&c=displayMailChimpStatus';
 
-            // DEBUG 1: Stampa in console l'URL esatto che si sta per chiamare
             console.log(' Sto inviando la richiesta a questo URL:', url);
 
-            // Create script with url and callback
             var ref = window.document.getElementsByTagName( 'script' )[ 0 ];
             var script = window.document.createElement( 'script' );
             script.src = url;
 
-            // DEBUG 2: Segnala se il browser NON riesce a caricare lo script (es. bloccato da AdBlocker)
             script.onerror = function() {
                 console.error(' La richiesta è stata bloccata o il link non è raggiungibile.');
-                alert('Errore di rete: impossibile contattare Mailchimp.');
+                if (window.mcStatus) {
+                    window.mcStatus.innerHTML = `
+                        <div class="alert-box alert-box--error">
+                            <p>Errore di rete: impossibile contattare Mailchimp.</p>
+                            <span class="alert-box__close"></span>
+                        </div>`;
+                }
             };
 
-            // Create global variable for the status container
+            // Imposta lo stato "In corso" usando l'Alert Box (Info)
             window.mcStatus = form.querySelector('.mc-status');
-            window.mcStatus.classList.remove('error-message', 'success-message');
-            window.mcStatus.innerText = 'Submitting...';
+            if (window.mcStatus) {
+                window.mcStatus.innerHTML = `
+                    <div class="alert-box alert-box--info">
+                        <p>Submitting...</p>
+                    </div>`;
+            }
 
-            // Insert script tag into the DOM
             ref.parentNode.insertBefore( script, ref );
 
-            // After the script is loaded, remove it
             script.onload = function () {
-                // DEBUG 3: Conferma che il file script è stato eseguito
                 console.log(' Risposta ricevuta da Mailchimp!');
                 this.remove();
             };
@@ -281,25 +279,23 @@
     }; // end ssMailChimpForm
 
 
-   /* alert boxes
+   /* alert boxes (aggiornato per supportare sia banner fissi che dinamici)
     * ------------------------------------------------------ */
     const ssAlertBoxes = function() {
 
-        const boxes = document.querySelectorAll('.alert-box');
-  
-        boxes.forEach(function(box){
-
-            box.addEventListener('click', function(e) {
-                if (e.target.matches('.alert-box__close')) {
-                    e.stopPropagation();
-                    e.target.parentElement.classList.add('hideit');
-
+        // Delega l'evento click a document per far funzionare la 'X' anche sugli alert creati via JS
+        document.addEventListener('click', function(e) {
+            if (e.target.matches('.alert-box__close')) {
+                e.stopPropagation();
+                let box = e.target.closest('.alert-box');
+                if (box) {
+                    box.classList.add('hideit');
                     setTimeout(function() {
                         box.style.display = 'none';
-                    }, 500)
+                    }, 500);
                 }
-            });
-        })
+            }
+        });
 
     }; // end ssAlertBoxes
 
