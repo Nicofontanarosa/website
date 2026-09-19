@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js" >
+<head>
+
+    <!--- basic page needs
+    ================================================== -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Encrypted Traffic Parser ETP - Nicolò Fontanarosa</title>
+
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js');
+    </script>
+
+    <!-- CSS
+    ================================================== -->
+    <link rel="stylesheet" href="../css/vendor.css">
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <!-- favicons
+    ================================================== -->
+    <link rel="apple-touch-icon" sizes="180x180" href="../logos/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../logos/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../logos/favicon-16x16.png">
+    <link rel="manifest" href="../logos/site.webmanifest">
+
+</head>
+
+<body id="top">
+
+    <!-- preloader
+    ================================================== -->
+    <div id="preloader">
+        <div id="loader" class="dots-fade">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+
+    <!-- page wrap
+    ================================================== -->
+    <div id="page" class="s-pagewrap">
+
+        <!-- # site header 
+        ================================================== -->
+        <header class="s-header">
+
+            <div class="row s-header__inner width-sixteen-col">
+
+                <div class="s-header__block">
+                    <div class="s-header__logo">
+                        <a class="logo" href="../index.html" style="display: block; width: 300px; height: 120px;">
+                            <img src="../logos/logo.svg" alt="Homepage" style="width: 100%; height: auto; display: block;">
+                        </a>
+                    </div>
+
+                    <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+                </div> <!-- end s-header__block -->
+
+                <nav class="s-header__nav">
+    
+                    <ul class="s-header__menu-links">
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../services.html">Projects</a></li>
+                        <li><a href="../blog.html">Journal</a></li>
+                    </ul> <!-- s-header__menu-links -->
+
+                    <div class="s-header__contact">
+                        <a href="../contact.html" class="btn btn--primary s-header__contact-btn">Contact</a>                        
+                    </div> <!-- s-header__contact -->
+    
+                </nav> <!-- end s-header__nav -->
+
+            </div> <!-- end s-header__inner -->
+
+        </header> <!-- end s-header -->
+
+        <!-- # site main content
+        ================================================== -->
+        <article id="content" class="s-content entry">
+
+            <div class="s-pageheader entry__header">
+                <div class="row">
+                    <div class="column xl-12">
+
+                        <h1 class="entry__title">
+                            <span class="page-title__small-type text-pretitle">ETP: Encrypted Traffic Parser</span>
+                            A tool for parsing, inspecting, and analyzing encrypted network traffic
+                        </h1> <!-- end entry__title -->
+                        <div class="entry__meta">
+                            <div class="entry__meta-cat">
+                                <svg width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.25 17.25V9.75C19.25 8.64543 18.3546 7.75 17.25 7.75H4.75V17.25C4.75 18.3546 5.64543 19.25 6.75 19.25H17.25C18.3546 19.25 19.25 18.3546 19.25 17.25Z"></path>
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.5 7.5L12.5685 5.7923C12.2181 5.14977 11.5446 4.75 10.8127 4.75H6.75C5.64543 4.75 4.75 5.64543 4.75 6.75V11"></path>
+                                </svg>                                      
+                                <span class="cat-links">
+                                    <a href="../services.html">Network & Security</a>
+                                </span>
+                            </div>
+                        </div> <!-- end entry__meta -->
+                    </div>
+                </div>
+            </div> <!-- end entry__header --> 
+
+            <div class="s-pagecontent entry__content">
+
+                <div class="row entry__media">
+                    <div class="column xl-12">
+                        <figure class="featured-image">
+                            <img src="../images/projects/Network&Security/ETP-2400.jpg" 
+                                 srcset="../images/projects/Network&Security/ETP-2400.jpg 2400w, 
+                                         ../images/projects/Network&Security/ETP-1200.jpg 1200w, 
+                                         ../images/projects/Network&Security/ETP-600.jpg 600w" sizes="(max-width: 2400px) 100vw, 2400px" alt="ETP Banner">
+                        </figure>
+                    </div>
+                </div> <!-- end entry__media -->
+
+                <div class="row entry__primary width-narrower">
+                    <div class="column xl-12"> 
+
+                        <p class="lead">
+                            <strong>Encrypted Traffic Parser (ETP)</strong> is an advanced tool designed for inspecting, parsing, and analyzing TLS, QUIC, and HTTP traffic to generate distinct application fingerprints.
+                            It enables the identification and classification of network applications based on these behavioral signatures without compromising payload privacy.
+                        </p> 
+
+                        <p class="drop-cap">
+                            Developed in <strong>Python 3</strong>, ETP processes network capture files (such as <code>.pcap</code> and <code>.pcapng</code>) by
+                            extracting critical metadata from protocol handshake headers. It automatically filters out non-essential <code>TCP</code>, <code>HTTP</code>,
+                            <code>QUIC</code>, and <code>TLS</code> flows, deriving a syntactically valid and semantically meaningful rule tailored for <strong>nDPI</strong>.
+                            This generated fingerprint can subsequently be deployed in live traffic inspection environments to accurately detect and identify the target application.
+                        </p>
+
+                        <h1>Introduction</h1>
+                        <h3>Project Goal</h3>
+                        <p>
+                            Monitoring network traffic to identify applications represents a <strong>complex challenge</strong> today. The growing adoption of encryption,
+                            which now covers nearly all Internet traffic, makes it extremely difficult to directly analyze communication contents and distinguish
+                            between different services or applications involved, thereby <em>limiting the effectiveness of traditional analysis tools</em>.
+                            <br><br>
+                            Techniques based on <strong>Deep Packet Inspection (DPI)</strong>, once effective for protocol recognition, are now inadequate due to the
+                            extensive use of encrypted protocols like <code>TLS</code> and <code>QUIC</code>, which conceal much of the useful information needed for traffic identification.
+                            <br><br>
+                            This work therefore focuses on identifying applications from <code>TLS</code>, <code>QUIC</code>, and <code>HTTPS</code> sessions by leveraging <em>residual characteristics in encrypted flows</em>.
+                            The goal is to provide a network operator with a <strong>plug-and-play tool</strong> capable of supporting the application recognition process by automatically generating
+                            <strong>interpretable rules</strong> aimed at defining the uniqueness of each application.
+                            <br><br>
+                            The developed system consists of a <strong>parser</strong> that, starting from a traffic capture generated by a specific application, filters out irrelevant
+                            flows and those produced by external auxiliary services, grouping the meaningful ones based on previously extracted metadata.
+                            The final output is a set of interpretable rules that attempt to <em>uniquely identify that application</em> and can be used to define a <strong>custom protocol</strong>
+                            useful for updating open-source Deep Packet Inspection libraries such as <code>nDPI</code>.
+                        </p>
+
+                        <hr>
+                        
+                        <h3>Use Case and Constraints of the Proposed Solution</h3>
+                        <p>
+                            The proposed system operates in a controlled context and relies on precise assumptions that define its scope of application.
+                            Specifically, it analyzes network traffic over <strong>IPv4</strong> and <strong>IPv6</strong>, focusing exclusively on <code>TLS</code>,
+                            <code>QUIC</code>, and <code>HTTPS</code> flows that present at least one of the following identifying elements:
+                            the <strong>SNI</strong> (<em>Server Name Indication</em>) field, the <strong>JA4</strong> fingerprint,
+                            or the information contained in the server certificate (specifically, the subject's <strong>CN</strong> field). These characteristics make it possible,
+                            even in the presence of end-to-end encryption, to understand which application the traffic belongs to and to define a custom
+                            protocol on <code>nDPI</code> for its recognition.
+                        </p>
+
+                        <p>
+                            In real-world scenarios, an application can generate dozens or hundreds of flows, many of which relate to common libraries,
+                            <strong>CDNs</strong> (<em>Content Delivery Networks</em>), or third-party services shared across multiple applications that do not
+                            contribute to the unique identification of the app itself. The parser, therefore, focuses on extracting and selecting meaningful flows,
+                            providing an estimate of the rules that can uniquely identify the application. Each rule is accompanied by a justification based
+                            on the analyzed metadata and the choices made during processing. The resulting rules can be:
+                        </p>
+
+                        <ul>
+                            <li><strong>Correct</strong>, when the identification is unique and reliable;</li>
+                            <li><strong>Partially correct</strong>, when the rule is valid but includes an excess or deficiency of information;</li>
+                            <li><strong>Invalid</strong>, when the available flows do not contain sufficient elements for identification.</li>
+                        </ul>
+
+                        <p>
+                            It is important to emphasize that the accuracy of the analysis depends heavily on the quality of the initial traffic capture.
+                            The user must ensure that they capture exclusively the traffic generated by the application of interest, avoiding as much interference
+                            or parallel connections as possible. In this study, captures were performed in real-world contexts using <strong>PCAPdroid</strong> on mobile devices
+                            and <strong>Wireshark</strong> on desktop systems, guaranteeing the reproducibility and consistency of the collected data.
+                        </p>
+
+                        <hr>
+
+                        <h3>Challenges and Proposed Approach</h3>
+                        <p>
+                            The development of the system required addressing a series of challenges due to the complexity and variability of encrypted traffic, as well as
+                            the need to obtain robust and reproducible results even in the presence of noise or non-deterministic behavior. The main difficulties
+                            identified during design can be divided into three categories:
+                        </p>
+
+                        <ul>
+                            <li><strong>Traffic filtering:</strong> Isolating flows truly relevant to the application under analysis, removing system connections, common libraries,
+                                or flows shared between multiple applications. In real-world contexts, traffic captures contain a high volume of extraneous packets
+                                (<em>DNS requests, system updates, or background services</em>) that risk compromising the quality of the analysis.</li>
+                            <br>
+                            <li><strong>Flow grouping:</strong> Correlating the various connections generated by a single access to a service in order to obtain a coherent
+                                and unique representation of the application's behavior. Since many applications establish multiple parallel sessions
+                                to different domains, a mechanism capable of recognizing which flows genuinely belong to the same service is required.</li>
+                            <br>
+                            <li><strong>Automatic rule generation:</strong> Automatically producing interpretable and reusable rules to be directly integrated into <code>nDPI</code> as new protocols.
+                                This requires converting the analysis results into synthetic yet representative signatures capable of effectively discriminating between applications.</li>
+                        </ul>
+
+                        <p>
+                            The objective of this work was therefore to design a system capable of addressing these issues by combining multiple levels of analysis:
+                            from filtering non-relevant flows to the logical grouping of correlated connections, up to the automatic generation of rules ready for integration into <code>nDPI</code>.
+                        </p>
+
+                        <p>
+                            In the following paragraphs, each of these challenges will be analyzed in detail, illustrating both the architectural choices adopted to address them and the
+                            implementation solutions developed to obtain an efficient, scalable system adaptable to real traffic scenarios.
+                        </p>
+
+                        <hr>
+
+                        <h3>Evolution of Network Traffic Analysis</h3>
+
+                        <p>
+                            The World Wide Web offers a wide range of services, from content search to video streaming. Identifying services starting from observed flows
+                            on a network element (such as a computer, a smartphone, or a router) is a crucial task for purposes such as <strong>QoS</strong>
+                            (<em>Quality of Service</em>) management, performance analysis, and security threat prevention. However, in recent years, this activity has become increasingly
+                            complex: in the past, when much of the communication occurred in plain text, it was relatively simple for an analyst or an automated
+                            system to determine which application was generating a given flow. Today, the massive adoption of encrypted protocols like
+                            <code>TLS</code> and <code>QUIC</code> has made this operation extremely difficult. This is because the trend toward end-to-end encryption, while guaranteeing
+                            confidentiality and integrity, deeply hinders traditional classification techniques. Application information, once directly readable in the payload, is now encrypted.
+                        </p>
+
+                        <p>
+                            Historically, traffic classification was based on the protocol/port pair (<code>TCP 80</code> for <code>HTTP</code>, <code>UDP 53</code> for <code>DNS</code>),
+                            but the pervasive adoption of <code>TCP port 443</code> has rendered this approach obsolete. Identification via IP address has also lost reliability
+                            due to phenomena such as:
+                        </p>
+
+                        <ul>
+                            <li>The <strong>dynamism of IPs</strong> in cloud infrastructures where addresses are assigned dynamically and can change frequently;</li>
+                            <li>The <strong>sharing of IPs</strong> across different applications, especially when <strong>CDNs</strong> (<em>Content Delivery Networks</em>)
+                                such as Cloudflare or Akamai are used.</li>
+                        </ul>
+
+                        <p>
+                            As a result, the IP address no longer constitutes a reliable discriminating feature. Mobile applications, in particular, establish connections to multiple
+                            servers distributed across cloud infrastructures, making heuristics based on ports or IP addresses ineffective.
+                        </p>
+
+                        <p>
+                            In addition to traditional methods based on IP address, port, or <strong>DPI</strong>, several techniques have been developed in recent years to recognize
+                            services within encrypted traffic by leveraging metadata and residual characteristics of <code>TLS</code> and <code>QUIC</code> protocols. The main ones include:
+                        </p>
+
+                        <ul>
+                            <li><strong>TLS Fingerprinting:</strong> This technique relies on observing unique patterns present during the <code>TLS</code> negotiation phases.
+                                These features make it possible to associate flows with known behaviors of specific applications or libraries. However, <code>TLS</code> fingerprinting
+                                (examples include <strong>JA3</strong>, <strong>JA3S</strong>, and the more recent <strong>JA4</strong>) presents significant limitations in identifying
+                                new or updated applications, as even minor changes in configuration or implementation can alter previously observed patterns and no longer uniquely
+                                identify an application.</li>
+                            <br>
+                            <li><strong>SNI:</strong> Identification based on <strong>SNI</strong> uses the server name, included in the <code>TLS</code> handshake message (<em>ClientHello</em>),
+                                to determine the application or service involved in the communication. In the case of <code>TLS 1.2</code> and earlier versions, the <strong>SNI</strong> field
+                                is transmitted in plain text within the <em>ClientHello</em> message. With the introduction of <code>TLS 1.3</code>, however, the <strong>SNI</strong> field
+                                can be encrypted: the recent extension called <strong>ECH</strong> (<em>Encrypted Client Hello</em>), an evolution of the previous <strong>ESNI</strong>
+                                (<em>Encrypted Server Name Indication</em>), aims to protect user privacy by encrypting sensitive information contained in the handshake phase.
+                                Consequently, <strong>SNI</strong>-based identification methods remain applicable only in contexts where this field is not encrypted.</li>
+                            <br>
+                            <li><strong>Machine Learning:</strong> Classifiers based on machine learning use statistical models trained on observable characteristics of encrypted
+                                traffic—such as handshake timing, packet length, temporal distribution, or negotiated cryptographic parameters to identify the underlying application.
+                                These methods offer greater flexibility and adaptability to new traffic patterns, but require large amounts of labeled data for training and significant
+                                computational resources for processing and continuous model updates.</li>
+                        </ul>
+
+                        <p>
+                            In light of the limitations of traditional classification methods, this project proposes a <strong>hybrid solution</strong> that combines the <strong>SNI</strong> field,
+                            <code>TLS</code> fingerprints (<strong>JA3S</strong> and <strong>JA4</strong>), and the <strong>CN</strong> information from the <code>TLS</code> certificate,
+                            with the goal of generating customized rules for the <code>nDPI</code> library. These rules allow <code>TLS</code>, <code>QUIC</code>, and <code>HTTPS</code> flows
+                            to be consistently associated with the application or service that generated them, thereby defining an interpretable custom protocol that can be integrated
+                            into <code>nDPI</code>. In this context, a protocol no longer represents merely a "technical" entity (such as <code>HTTP</code> or <code>DNS</code>),
+                            but a set of observable behaviors at the network level that characterize a specific application. In this way, the proposed solution extends the recognition
+                            capabilities of <code>nDPI</code> by providing the network operator with a tool capable of automating and simplifying the identification process.
+                            <br><br>
+                            To learn more about nDPI, visit their official repository: 
+                            <a href="https://github.com/ntop/ndpi/" target="_blank" rel="noopener noreferrer">https://github.com/ntop/ndpi/</a>
+                        </p>
+
+                        <hr>
+
+                        <h1>How It Works</h1>
+                        <ul>
+                            <li>Analyzing all <code>TLS</code> flows observed in a capture, filtering out a subset, and also considering <strong>SNI</strong> fields beyond the first one;</li>
+                            <li>Filtering out irrelevant <strong>SNIs</strong>, excluding those already known to <code>nDPI</code>, associated with <strong>CDNs</strong>, or traceable to advertising networks;</li>
+                            <li>Grouping flows based on <strong>JA4</strong> and <strong>JA3S</strong> fingerprints and server certificates, selecting only those that exceed a minimum threshold of generated traffic volume in the captured network trace, a user-configurable parameter (currently set to <code>5%</code>).</li>
+                        </ul>
+
+                        <h2>Capture Phase</h2>
+                        <p>During the preliminary investigation phase, the following steps are performed:</p>
+                        <ol>
+                            <li>Each target application is accessed and its network traffic comprising various active sessions, is captured using tools such as <strong>Wireshark</strong>
+                                and <strong>PCAPdroid</strong> for desktop and mobile applications, respectively.</li>
+                            <br>
+                            <li>Unencrypted parts of handshake messages are analyzed using <code>nDPI</code>, which aggregates packets into distinct flows.
+                                In this work, however, only sessions belonging to the following protocols are considered:
+                                <br><code>"TLS"</code>, <code>"HTTP"</code>, <code>"HTTP_Connect"</code>, <code>"HTTP.WebSocket"</code>, <code>"QUIC"</code>
+                            </li>
+                        </ol>
+
+                        <h2>Filtering Phase</h2>
+                        <p>
+                            In the filtering phase, several criteria are applied to eliminate background traffic noise and isolate flow groups that are potentially
+                            useful for protocol identification under <code>nDPI</code> and custom rule generation. This method consists of multiple consecutive steps:
+                        </p>
+                        <ol>
+                            <li>Flows in the <code>nDPI</code> logs that do not satisfy specific requirements are filtered out.</li>
+                            <br>
+                            <li>The remaining flows are grouped based on specific aggregation keys depending on the protocol analyzed to eliminate redundancy
+                                caused by variations in metrics such as packet count, inter-arrival time (IAT), etc., consolidating them into a single logical flow.</li>
+                            <br>
+                            <li>An <strong>SNI</strong> filtering step is executed, removing all flows containing <strong>SNIs</strong> present in reference exclusion datasets,
+                                including advertising domains, domains already recognized by <code>nDPI</code>, known <strong>CDNs</strong>, and dynamically generated <strong>SNIs</strong>.</li>
+                        </ol>
+
+                        <h2>Grouping Phase</h2>
+                        <p>In this phase, the flows remaining from the filtering step are grouped. The procedure includes:</p>
+                        <ol>
+                            <li>Grouping flows using a composite key consisting of <strong>JA4</strong>, <strong>JA3S</strong>, and the server certificate.</li>
+                            <br>
+                            <li>Extracting all <strong>SNIs</strong> within each group and aggregating them using the <em>Longest Common Suffix Grouping</em> algorithm.
+                                This approach is beneficial for grouping <strong>SNIs</strong> that share extensive non-significant common parts
+                                (e.g., <code>image1.vinted.com</code>, <code>image2.vinted.com</code>, <code>www.vinted.com</code>), but can be problematic for distinctly different
+                                subdomains (e.g., <code>glovo.api.com</code> and <code>justit.api.com</code>). In any case, domains excluded during this
+                                aggregation step are displayed in the output to provide the network operator with full visibility.</li>
+                            <br>
+                            <li>Selecting only those groups that contribute at least <strong>X%</strong> of the overall network traffic volume, where <strong>X</strong>
+                                is a user-configurable parameter (currently set to <code>5%</code>).</li>
+                        </ol>
+                        
+                        <h2>Protocol Identification Phase</h2>
+                        <p>In the identification phase, custom protocol detection rules are extracted:</p>
+                        <ol>
+                            <li>If a group contains at least one <strong>SNI</strong>, it is designated as a candidate identifier alongside all other <strong>SNIs</strong> present in the list. Note that these <strong>SNIs</strong> were grouped based on <strong>JA4</strong>, <strong>JA3S</strong>, and certificate data, and that any <strong>SNIs</strong> discarded during the grouping phase are also explicitly shown.</li>
+                            <li>If no <strong>SNIs</strong> are available, the <strong>CN</strong> (Common Name) attribute is extracted from the Subject field of the certificate, containing the domain name of the certificate owner.</li>
+                            <li>If no certificate is available, the partial <strong>JA4</strong> fingerprint is displayed. Only the last two components of the <strong>JA4</strong> string are considered, and the output reports all full candidate <strong>JA4</strong> strings observed that could potentially identify the target application.</li>
+                        </ol>
+
+                        <hr>
+                 
+                        <h1>Implementation</h1>
+                        <p>
+                            This section describes the implementation of the parser, illustrating the practical realization of the methods introduced in the previous section.
+                            The system was developed in <strong>Python</strong>. A graphical interface based on <strong>Textual</strong> was also built; however, as it is not central
+                            to the analytical logic of the parser, its implementation details will not be elaborated upon here. As outlined previously, the parser operates
+                            through several execution steps to produce the final output, detailed below:
+                        </p>
+                        
+                        <h2>Capture Phase</h2>
+                        <p>
+                            In this phase, raw network traffic generated by various target applications is collected. The captured traffic is subsequently processed by <code>nDPI</code>,
+                            which produces a log file that is parsed by the developed tool.
+                        </p>
+                        <p>
+                            This file contains statistical metrics computed by <code>nDPI</code> alongside the full list of captured flows.
+                            Each flow entry is stored in plain text, detailing metadata such as source/destination IP addresses and ports,
+                            lower/upper protocol layers, application category, duration, packet counts, <strong>SNI</strong>, supported
+                            <code>TLS</code> versions, <strong>JA3S</strong> / <strong>JA4</strong> fingerprints, certificate details,
+                            and other lower-level network metrics not directly evaluated in this study.
+                        </p>
+                        <p>A simplified example of a log entry recorded by the tool is shown below:</p>
+                            
+                        <pre><code>TCP 192.168.80.96:63666 &lt;-&gt; 108.138.192.75:443 [proto: 91/TLS]
+                        [IP: 265/AmazonAWS][Encrypted][Confidence: DPI]
+                        [Hostname/SNI: glovo.dhmedia.io][TLSv1.3]
+                        [JA4: t13d1513h2_8daaf6152771_eca864cca44a]
+                        [JA3S: f4febc55ea12b31ae17cfb7e614afda8]
+                        [Cipher: TLS_AES_128_GCM_SHA256]
+                        [329 pkts/31037 bytes &lt;-&gt; 584 pkts/796459 bytes] [Plen Bins: 5,1,0,0,0,3,0,0,...,0,0]
+                        [....]</code></pre>
+
+                        <p>
+                            The <code>Plen Bins</code> field represents a statistical distribution of packet sizes observed across a flow.
+                            <code>nDPI</code> divides the range of possible frame lengths into discrete range "bins" and counts how many packets fall into each bucket.
+                            This produces a lightweight fingerprint of traffic behavior based purely on packet length distributions, independent of payload content.
+                        </p>
+                        <p>
+                            This metric is particularly useful for differentiating distinct applications that run over the same underlying encrypted protocol
+                            but exhibit different structural traffic patterns. Indeed, even when payload content is encrypted, frame sizes and transmission frequencies vary
+                            significantly according to the specific service or client implementation. This field is leveraged during the filtering phase described in the next section.
+                        </p>
+                        <p>
+                            Each log entry represents a unique network flow, which is then passed through the subsequent filtering, grouping, and protocol identification stages.
+                        </p>
+
+                        <h2>Filtering Phase</h2>
+                        <p>
+                            During the filtering phase, several rules are applied sequentially to prune noise and isolate candidate flow clusters useful
+                            for <code>nDPI</code> protocol identification:
+                        </p>
+
+                        <h4>Initial Flow Cleanup</h4>
+                        <p>The first step drops flows that fail basic validation requirements. Specifically, the system discards:</p>
+                        <ul>
+                            <li>Flows with a <code>Plen Bins</code> field consisting entirely of zeros, indicating incomplete or newly initialized flows that lack meaningful traffic statistics (e.g., target application flows captured only partially before distinct traffic patterns could be established);</li>
+                            <li>Flows with incomplete <code>TLS</code> handshakes;</li>
+                            <li>Flows belonging to protocols outside of <code>TLS</code>, <code>QUIC</code>, <code>HTTP</code>, <code>HTTP_Connect</code>, and <code>HTTP.WebSocket</code>;</li>
+                            <li>Flows already recognized natively by <code>nDPI</code> as specific protocols that require no further analysis. (Note: this behavior can be toggled via a user-configurable parameter).</li>
+                        </ul>
+
+                        <h4>Flow Aggregation</h4>
+                        <p>Next, the remaining flows are grouped according to protocol-specific aggregation keys to eliminate redundant entries. Specifically:</p>
+                        <ul>
+                            <li><strong>For TLS flows:</strong> the composite key includes:
+                                <br><code>ip_source</code>, <code>tcp_fingerprint</code>, <code>ip_destination</code>, <code>sni</code>, <code>ja3s</code>, <code>ja4</code>, <code>tls_version</code>, <code>proto_field</code>, and <code>transport_protocol</code>;
+                            </li>
+                            <li><strong>For HTTP flows:</strong> the composite key includes:
+                                <br><code>ip_source</code>, <code>tcp_fingerprint</code>, <code>ip_destination</code>, <code>sni</code>, <code>url</code>, <code>user_agent</code>, <code>proto_field</code>, and <code>transport_protocol</code>;
+                            </li>
+                            <li><strong>For QUIC flows:</strong> the composite key includes:
+                                <br><code>ip_source</code>, <code>tcp_fingerprint</code>, <code>ip_destination</code>, <code>sni</code>, <code>ja3s</code>, <code>ja4</code>, <code>quic_version</code>, <code>proto_field</code>, and <code>transport_protocol</code>.
+                            </li>
+                        </ul>
+                        <p>During aggregation, packet and flow counts belonging to matching entries are summed together, preserving essential volume metrics required for downstream evaluation.</p>
+
+                        <h4>SNI Filtering</h4>
+                        <p>The final step filters candidate <strong>SNIs</strong> according to several exclusion rules:</p>
+                        <ul>
+                            <li>Flows associated with overly long <strong>SNIs</strong> are removed by applying a <strong>TLD+4</strong> length check, as empirical testing demonstrated that such domains typically represent dynamic endpoints or CDN-hosted infrastructure;</li>
+                            <li>Finally, flows containing <strong>SNIs</strong> matching targeted exclusion datasets are dropped:
+                                <ul>
+                                    <li>A dataset of <strong>SNIs</strong> already natively recognized by <code>nDPI</code>;</li>
+                                    <li>A custom dataset targeting advertising and telemetry domains;</li>
+                                    <li>A custom dataset targeting major Content Delivery Networks (CDNs);</li>
+                                    <li>A dataset targeting background behavioral tracking, analytics, and security protection services.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <p>
+                            This final filtering layer yields a clean dataset reflecting traffic genuinely representative of the application under test.
+                        </p>
+
+                        <h3>Grouping Phase</h3>
+                        <p>The remaining flows are structured into logical groups through the following steps:</p>
+                        <ol>
+                            <li>Flows are grouped using a key composed of <strong>JA4</strong>, <strong>JA3S</strong>, and certificate data. Entries lacking a <strong>JA4</strong> fingerprint, certificate, or <strong>SNI</strong> are discarded at this stage, as they lack sufficient structure to generate valid <code>nDPI</code> custom rules.</li>
+                            <li>For each group, all associated <strong>SNIs</strong> are extracted and consolidated using the <em>Longest Common Suffix Grouping</em> algorithm. This helps aggregate related subdomains sharing common roots (e.g., <code>image1.vinted.com</code>, <code>image2.vinted.com</code>, <code>www.vinted.com</code>), though it may occasionally coalesce distinct endpoints (e.g., <code>glovo.api.com</code> and <code>justit.api.com</code>). Excluded domain variations are preserved in the final output for manual inspection by network operators.</li>
+                            <li>Following <strong>SNI</strong> aggregation, only groups accounting for at least <strong>X%</strong> of total captured traffic are retained, where <strong>X</strong> is user-configurable (defaulting to <code>5%</code>). Within these top clusters, candidate flows containing target <strong>SNI</strong>, <strong>JA4</strong>, or certificate values are selected based on their relative traffic contribution.</li>
+                        </ol>
+
+                        <h3>Protocol Identification Phase</h3>
+                        <p>In the final phase, the system generates candidate rules for <code>nDPI</code> protocol identification:</p>
+                        <ol>
+                            <li>
+                                If a group contains one or more candidate <strong>SNIs</strong>, these are output as primary identifiers alongside all related grouped hostnames. Example generated rule format:
+                                <br><code>host:"expedia.com"@customproto</code> or <code>host:"expedia.com",host:"expe.it"@customproto</code>
+                                <br>Where <code>customproto</code> corresponds to the user-defined protocol name passed to the parser.
+                            </li>
+                            <br>
+                            <li>
+                                If no valid <strong>SNIs</strong> remain, the system extracts the <strong>CN</strong> attribute from the certificate's Subject field. Example generated rule format:
+                                <br><code>trusted_subject_dn:"CN=google.com"@customproto</code>
+                                <br>Note that certificate rules require corresponding configuration parameters to be imported into <code>nDPI</code>, which are included alongside the output instructions.
+                            </li>
+                            <br>
+                            <li>
+                                If no certificate is available, the partial <strong>JA4</strong> fingerprint is used. The parser evaluates the last two components of the <strong>JA4</strong> hash and outputs all matching full <strong>JA4</strong> signatures observed in traffic. Example generated rule format:
+                                <br><code>ja4:c866b44c5a26_b39be8c56777@customproto</code>
+                                <br>To deploy this rule in <code>nDPI</code>, all full <strong>JA4</strong> variants sharing the same suffix must be included:
+                                <br><code>ja4:t12d1409h1_c866b44c5a26_b39be8c56777@customproto</code>
+                                <br><code>ja4:t12d1409h2_c866b44c5a26_b39be8c56777@customproto</code>
+                            </li>
+                        </ol>
+
+                        <h3>Configuration Parameters</h3>
+                        <p>
+                            System behavior is controlled via a central <code>constants</code> configuration file. Key parameters include:
+                        </p>
+                        <ul>
+                            <li><strong>SHOW_NDPI_PROTOCOL:</strong> Controls whether flows natively identified by <code>nDPI</code> are dropped immediately during initial filtering. Toggling this parameter allows discovery of specific sub-features within larger platforms (e.g., isolating offline map downloads within Google Maps traffic, which is otherwise classified broadly as generic Google traffic).</li>
+                            <li><strong>TOP_PERCENT:</strong> Sets the traffic volume threshold percentage (<strong>X%</strong>) required for flow groups to be evaluated during rule extraction.</li>
+                            <li><strong>PROTOCOLS:</strong> Defines the specific application/transport protocols evaluated during log parsing.</li>
+                            <li><strong>KEYS_BY_PROTOCOL:</strong> Defines protocol-specific dictionary structures used for flow aggregation.</li>
+                            <li><strong>SNI_MAX_DOMAIN:</strong> Defines the domain label depth limit used by the <strong>TLD+4</strong> filtering heuristic to prune dynamic and CDN hostnames.</li>
+                        </ul>
+                        
+                        <hr>
+
+                        <h2>Installation & Requirements</h2>
+                        <p>
+                            To deploy and configure this <strong>Encrypted Traffic Parser (ETP)</strong> & for further details on command-line options,
+                            filter configuration, and data export, refer to the full documentation on GitHub:
+                            <br>
+                            <a href="https://github.com/Nicofontanarosa/Encrypted-Traffic-Parser-ETP/tree/main" target="_blank" rel="noopener noreferrer">https://github.com/Nicofontanarosa/Encrypted-Traffic-Parser-ETP/tree/main</a>
+                        </p>   
+
+                    </div> <!-- end column-->
+                </div> <!-- end entry__primary -->   
+
+            </div> <!-- end entry__content -->
+
+        </article> <!-- s-content entry-->
+        
+        <!-- # footer 
+        ================================================== -->
+        <footer class="s-footer">
+            <div class="row s-footer__content">
+                <div class="column xl-6 lg-6 md-12 s-footer__block s-footer__about">                    
+                    <h3>About This Site</h3>
+                    <p>
+                    This platform is a personal space where I build digital tools, document my journey in cybersecurity, and share my thoughts on technology.
+                    Hope you enjoyed reading and found something valuable here.
+                    </p>               
+                </div>                
+                <div class="column xl-3 lg-6 md-12 s-footer__block s-footer__site-links">
+                    <h3>Site Links</h3>
+                    <ul class="link-list">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../services.html">Projects</a></li>
+                        <li><a href="../blog.html">Journal</a></li>
+                        <li><a href="../about.html">About</a></li>
+                        <li><a href="../contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="column xl-3 lg-6 md-12 tab-12 s-footer__block s-footer__newsletter">
+                    <h3>Support My Work</h3>
+
+                    <p>
+                    If you enjoy these projects and want to see more like them, consider supporting my work by buying me a coffee!
+                    </p>
+
+                    <div class="subscribe-form">
+                        <a href="https://www.buymeacoffee.com/Nicofontanarosa" target="_blank" rel="noopener noreferrer">
+                            <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 40px !important; width: 145px !important;">
+                        </a>
+                    </div>
+                </div>
+            </div>    
+            
+            <div class="row s-footer__bottom">
+                <div class="column xl-6 lg-12">
+                    <ul class="s-about__social social-list">
+                        <li>
+                            <a href="https://facebook.com/nicolofontanarosa" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill:rgba(0, 0, 0, 1);transform:;-ms-filter:"><path d="M20,3H4C3.447,3,3,3.448,3,4v16c0,0.552,0.447,1,1,1h8.615v-6.96h-2.338v-2.725h2.338v-2c0-2.325,1.42-3.592,3.5-3.592 c0.699-0.002,1.399,0.034,2.095,0.107v2.42h-1.435c-1.128,0-1.348,0.538-1.348,1.325v1.735h2.697l-0.35,2.725h-2.348V21H20 c0.553,0,1-0.448,1-1V4C21,3.448,20.553,3,20,3z"></path></svg>
+                                <span class="u-screen-reader-text">Facebook</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://x.com/keiyukensei" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill:rgba(0, 0, 0, 1);transform:;-ms-filter:">
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                                </svg>
+                                <span class="u-screen-reader-text">X</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://instagram.com/nicofontanarosa" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill:rgba(0, 0, 0, 1);transform:;-ms-filter:"><path d="M11.999,7.377c-2.554,0-4.623,2.07-4.623,4.623c0,2.554,2.069,4.624,4.623,4.624c2.552,0,4.623-2.07,4.623-4.624 C16.622,9.447,14.551,7.377,11.999,7.377L11.999,7.377z M11.999,15.004c-1.659,0-3.004-1.345-3.004-3.003 c0-1.659,1.345-3.003,3.004-3.003s3.002,1.344,3.002,3.003C15.001,13.659,13.658,15.004,11.999,15.004L11.999,15.004z"></path><circle cx="16.806" cy="7.207" r="1.078"></circle><path d="M20.533,6.111c-0.469-1.209-1.424-2.165-2.633-2.632c-0.699-0.263-1.438-0.404-2.186-0.42 c-0.963-0.042-1.268-0.054-3.71-0.054s-2.755,0-3.71,0.054C7.548,3.074,6.809,3.215,6.11,3.479C4.9,3.946,3.945,4.902,3.477,6.111 c-0.263,0.7-0.404,1.438-0.419,2.186c-0.043,0.962-0.056,1.267-0.056,3.71c0,2.442,0,2.753,0.056,3.71 c0.015,0.748,0.156,1.486,0.419,2.187c0.469,1.208,1.424,2.164,2.634,2.632c0.696,0.272,1.435,0.426,2.185,0.45 c0.963,0.042,1.268,0.055,3.71,0.055s2.755,0,3.71-0.055c0.747-0.015,1.486-0.157,2.186-0.419c1.209-0.469,2.164-1.424,2.633-2.633 c0.263-0.7,0.404-1.438,0.419-2.186c0.043-0.962,0.056-1.267,0.056-3.71s0-2.753-0.056-3.71C20.941,7.57,20.801,6.819,20.533,6.111z M19.315,15.643c-0.007,0.576-0.111,1.147-0.311,1.688c-0.305,0.787-0.926,1.409-1.712,1.711c-0.535,0.199-1.099,0.303-1.67,0.311 c-0.95,0.044-1.218,0.055-3.654,0.055c-2.438,0-2.687,0-3.655-0.055c-0.569-0.007-1.135-0.112-1.669-0.311 c-0.789-0.301-1.414-0.923-1.719-1.711c-0.196-0.534-0.302-1.099-0.311-1.669c-0.043-0.95-0.053-1.218-0.053-3.654 c0-2.437,0-2.686,0.053-3.655c0.007-0.576,0.111-1.146,0.311-1.687c0.305-0.789,0.93-1.41,1.719-1.712 c0.534-0.198,1.1-0.303,1.669-0.311c0.951-0.043,1.218-0.055,3.655-0.055c2.437,0,2.687,0,3.654,0.055 c0.571,0.007,1.135,0.112,1.67,0.311c0.786,0.303,1.407,0.925,1.712,1.712c0.196,0.534,0.302,1.099,0.311,1.669 c0.043,0.951,0.054,1.218,0.054,3.655c0,2.436,0,2.698-0.043,3.654H19.315z"></path></svg>
+                                <span class="u-screen-reader-text">Instagram</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://linkedin.com/in/nicolò-fontanarosa" target="_blank" rel="noopener noreferrer">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" style="fill:rgba(0, 0, 0, 1);transform:;-ms-filter:">
+                                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-0.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                                </svg>
+                                <span class="u-screen-reader-text">LinkedIn</span>
+                            </a>
+                        </li>
+                    </ul> <!-- end s-footer__social -->
+                </div>
+                <div class="column xl-6 lg-12">
+                    <p class="ss-copyright">
+                        <span>© Copyright 2026</span> 
+                        <span>Design by Nicolò Fontanarosa</span>
+                    </p>
+                </div>
+
+                <div class="ss-go-top">
+                    <a class="smoothscroll" title="Back to Top" href="#top">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"></polyline><line x1="12" y1="18" x2="12" y2="6"></line></svg>
+                    </a>
+                </div> <!-- end ss-go-top -->
+            </div>
+            
+        </footer> <!-- end s-footer -->
+
+    </div> <!-- end page-wrap -->
+
+    <!-- Java Script
+    ================================================== -->
+    <script src="../js/plugins.js"></script>
+    <script src="../js/main.js"></script>
+
+</body>
+</html>

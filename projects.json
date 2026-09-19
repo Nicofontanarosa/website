@@ -12,10 +12,10 @@
   {
     "title": "ETP - Encrypted-Traffic-Parser",
     "url": "projects/ETP.html",
-    "description": "Automated nDPI rule-generation system based on Master's thesis research. It extracts deep metadata from encrypted traffic—such as TLS and VPN flows—using handshake analysis, protocol fingerprinting, and flow correlation to identify unclassified network applications."
+    "description": "Automated nDPI rule-generation system based on Master's thesis research. It extracts deep metadata from encrypted traffic, such as TLS and VPN flows, using handshake analysis, protocol fingerprinting, and flow correlation to identify unclassified network applications."
   },
   {
-    "title": "NCM - Network Connection Monitoring",
+    "title": "NCM - Netstat Connection Monitoring",
     "url": "projects/NCM.html",
     "description": "Netstat Connection Monitoring is a network monitoring tool that runs multiple netstat commands with different parameters to analyze active network connections in real time. It is useful for understanding network behavior, tracking open sockets, and gaining visibility into system-level network activity."
   },

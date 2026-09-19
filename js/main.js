@@ -264,7 +264,7 @@
     }; // end ssMailChimpForm
 
 
-   /* alert boxes (aggiornato per supportare sia banner fissi che dinamici)
+   /* alert boxes
     * ------------------------------------------------------ */
     const ssAlertBoxes = function() {
 
@@ -350,8 +350,7 @@
 
     }; // end ssMoveTo
 
-    /* load articles from JSON
-* ---------------------------------------------------- */
+    /* load articles from JSON */
     const ssArticle = function() {
 
         const limitedContainer = document.getElementById('articles-container-limited');
@@ -423,8 +422,7 @@
 
     }; // end ssArticle
 
-    /* load projects from JSON
-    * ---------------------------------------------------- */
+    /* load projects from JSON */
     const ssProjects = function() {
 
         // Cerca prima il contenitore con il limite di 4, altrimenti quello completo
